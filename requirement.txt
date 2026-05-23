@@ -1,0 +1,3 @@
+pip install -q -U google-genai
+
+Create an .env file and store the api keys "GEMINI_API_KEY=your api key"
