@@ -1,7 +1,15 @@
 import streamlit as st
 import sys
-sys.path.append("..")
-from main import process_application
+from pathlib import Path
+
+# Ensure the project root (agent_test) is on sys.path so `from main import ...` works
+# regardless of the current working directory used by Streamlit.
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+# Defer importing `process_application` until the form is submitted so Streamlit
+# can load even if some heavy deps (e.g. crewai) are missing at import time.
+def _get_process_application():
+    from main import process_application
+    return process_application
 
 st.title("🏠 Housing Arrears Rescheduling Agent")
 st.subheader("Submit a rescheduling request")
@@ -40,6 +48,7 @@ if submitted:
     }
 
     with st.spinner("Agents are evaluating your application..."):
+        process_application = _get_process_application()
         result = process_application(application)
 
     st.success("Assessment Complete")

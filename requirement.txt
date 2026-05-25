@@ -1,3 +1,7 @@
-pip install -q -U google-genai
+# pip install -q -U google-genai --- no need 
 
-Create an .env file and store the api keys "GEMINI_API_KEY=your api key"
+# Create an .env file and store the api keys "GEMINI_API_KEY=your api key"
+
+pip install crewai google-generativeai chromadb sqlite3 streamlit python-dotenv pypdf2
+if not sqlite3 then
+    pip install pysqlite3-binary

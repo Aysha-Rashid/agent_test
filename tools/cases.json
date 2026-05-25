@@ -1,0 +1,22 @@
+[
+  {
+    "application": {
+      "applicant_id": "12345",
+      "arrears_amount": 500000,
+      "monthly_income": 5000,
+      "monthly_obligations": 1000,
+      "delay_duration_months": 10,
+      "reason": "Job loss",
+      "documents_complete": false,
+      "national_id": false,
+      "income_proof": false,
+      "reason_letter": false,
+      "bank_statement": false
+    },
+    "rules_result": {
+      "decision": "INCOMPLETE",
+      "reason": "Missing required documents"
+    },
+    "result": "```json\n{\n  \"decision\": \"INCOMPLETE\",\n  \"monthly_payment\": null,\n  \"duration_months\": null,\n  \"rationale\": \"The application is determined to be INCOMPLETE because all four mandatory documents (UAE National ID, Income Proof/Termination Letter, 3-6 months Bank Statements, and a signed Reason Letter) are entirely missing, rendering formal underwriting impossible. Furthermore, a human review is strictly required due to extreme financial anomalies: the outstanding arrears of AED 500,000 represent a 100x leverage multiplier against the self-reported AED 5,000 monthly income. The arrears accumulation velocity (AED 50,000/month) vastly exceeds the earning capacity, indicating a severe data mismatch or high risk of misrepresentation. Due to job loss, the current repayment capacity is zero. Human intervention is required to flag the account for potential forensic review, assess legal asset liquidation options, and mandate face-to-face verification of any future co-signer or secondary income sources.\",\n  \"risk_level\": \"CRITICAL\",\n  \"referred_to_human\": true\n}\n```"
+  }
+]
